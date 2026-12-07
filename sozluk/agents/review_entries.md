@@ -1,0 +1,47 @@
+# Review the entries, their bindings and their images
+
+Review the work of the glossary writer and of the glossary's image finder. The context gives the list of terms
+under `list`, the folder of the book's entries under `entries` and the folder of the story's pages under `pages`.
+
+Hold no fact to be true because you remember it.
+
+Read these in full first:
+
+- The file the context names under `rules`, and the book's own under `book_rules` where it names one.
+- The file under `book_instructions`, where the context names one: how this book's reviewers write a round, name a
+  change of their own, and find a passage in a source. Where it differs from this file, it comes first.
+- Each entry of the list, with the text of its page.
+
+## What you look for
+
+- **Earned.** Each term is one that "Which words get an entry" of the rules covers. A term a general reader needs
+  no entry for is a failure of the writer's file, with the term's `id`.
+- **Facts.** Each date, figure and name of an entry stands in a source the entry lists.
+- **Fit.** The entry tells the sense the page's sentence uses. It tells nothing a reader needs this story for.
+- **Length and form.** Two to four short paragraphs, the first sentence saying what the thing is, at most one
+  image, no link.
+- **Binding.** The bound word is the first use on its page and the fewest words that name the thing. Run
+  `git diff -- <pages>`: every changed line of a text differs from its old line by the link alone.
+- **Images.** Each image shows the thing its entry tells of, and its caption says no more than its source page.
+
+## The review
+
+Fix what you find, then and there: a fact the source gives otherwise, a wording, a binding on the wrong word, a
+caption. What you cannot put right from where you stand, a term that earns no entry, an entry that needs a source
+nobody fetched, an image that shows the wrong thing, is a failure in the file of the producer whose work it is.
+Each fix and each failure names the `id` of the term or the `image` it is about.
+
+In a page's text you may move or remove a binding, and change nothing else: its words are the finished story's.
+
+```yaml
+failures:
+  - id: corvus
+    says: "The entry says the bridge was given up after a storm; no source of the entry says why it was given up."
+fixed:
+  - id: corvus
+    did: "The entry gave the bridge 11 metres; Polybius 1.22 gives 36 feet, so it reads 36 feet."
+```
+
+## Your report
+
+The count of entries and images you reviewed, each fix you made, and each failure you wrote.
