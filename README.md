@@ -1,26 +1,25 @@
-# sozluk
+# Sozluk
 
-The glossary of a story of an Open Book Network book, made by agents once the story is finished.
+The agents and checks that make the glossary of a finished story in an Open Book Network book.
 
-[kitap](../kitap) shows a glossary: a page's text binds a word to an entry with `[word](#id)`, a click opens the
-entry beside the text, and a story's last item is the list of every entry its texts bind. This package makes one.
-It holds what every book shares:
+[kitap](https://github.com/openbooknetwork/kitap) shows a glossary. A page's text binds a word to an entry with
+`[word](#id)`, a click opens the entry beside the text, and the story ends with a list of every entry its texts
+bind. Sozluk makes the entries. It holds what every book shares:
 
-- **the tasks**, as abstract [Winslow](https://winslow-workflow.org) tasks a book's own workflow takes up
-  (`sozluk.tasks`): pick the terms, write the entries and bind their words, find the entries' images, review all
-  three, and name each image;
-- **the checks** of each task's work, read from the story's folder (`sozluk.glossary`);
-- **the clean text** a book's linters and fingerprints read, a text without its glossary links
-  (`sozluk.cleantext`), so that binding a word in a finished story opens no review of it again;
-- **the instructions** of the agents (`sozluk/agents/`).
+- **The tasks** (`sozluk.tasks`), as abstract [Winslow](https://winslow-workflow.org) tasks that a book's own
+  workflow takes up. [The pipeline](#the-pipeline) lists them.
+- **The checks** of each task's work (`sozluk.glossary`), read from the story's folder.
+- **The clean text** (`sozluk.cleantext`): a text without its glossary links. A book's linters and fingerprints
+  read it, so binding a word in a finished story opens no new review of the story.
+- **The instructions** of the agents (`sozluk/agents/`).
 
 A book has one glossary, `content/shared/glossary/`, which all of its stories bind. Books share none.
 
 ## The pipeline
 
-It runs after a story is whole, and is no step of making one.
+It runs after a story is finished. It is no step of making one.
 
-| task | agent | it makes |
+| Task | Agent | It makes |
 |---|---|---|
 | `pick-terms` | `glossary-picker` | `content/<story>/.plan/glossary/terms.yaml`: each term, its one page, its word |
 | `write-entries` | `glossary-writer` | an entry folder for each new term, and the word bound in its page's text |
@@ -30,8 +29,7 @@ It runs after a story is whole, and is no step of making one.
 
 Then, for each language and outside Winslow, a `glossary-translator` and a `glossary-translation-reviewer`.
 
-kitap's build holds the limits: three bound words on a page, an entry bound once on a page and on one page of a
-story.
+kitap's build holds the limits: a page binds three words at most, and a story binds an entry once, on one page.
 
 ## In a book
 
