@@ -16,11 +16,13 @@ Read these in full first:
 
 1. **Sources.** For each new term, find what the story's own sources say of it. A fact you find in no source of
    the story stays out of the entry.
-2. **Write** `entry.yaml` and `text/en.md` of each new term, as "An entry" of the rules says. An entry the list
+2. **Write** `entry.yaml` and `text/en.md` of each new term, as "An entry" of the rules says. Each text holds one
+   line `@image <name>`, after its first paragraph: every entry has an image, and one only. Name it for what the
+   image has to show, so the image finder knows what to look for. An entry the list
    marks `existing` is not yours to change: where it does not fit this story, say so in your report.
 3. **Bind.** In the text of each term's page, put the term's word in its link: `[word](#id)`. Bind the first use of
    the word on the page. Change nothing else of the text, not a space.
-4. **Check** the task. It says under `lacks` each entry that misses a part, each term whose word is not bound, each
+4. **Check** the task. It says under `lacks` each entry that misses a part or its one image, each term whose word is not bound, each
    binding that is no term of the list, and what the book's check reports.
 
 Write the entry folders of the new terms and the bindings in the texts.

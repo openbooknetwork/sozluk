@@ -28,7 +28,7 @@ def write(story, *terms):
     Terms(story).file.write_text(yaml.safe_dump(list(terms)))
 
 
-def entry(story, id="corvus", text="A boarding bridge.\n", sources=("Polybius 1.22",)):
+def entry(story, id="corvus", text="A boarding bridge.\n\n@image corvus-model\n", sources=("Polybius 1.22",)):
     folder = glossary.entries_dir(story) / id
     (folder / "text").mkdir(parents=True, exist_ok=True)
     (folder / "entry.yaml").write_text(yaml.safe_dump({"title": id.title(), "sources": list(sources)}))
@@ -108,8 +108,19 @@ def test_the_writers_fingerprint_follows_the_entry_and_the_bindings(story):
     bind(story)
     bound = Entries(story).fingerprint()
     assert bound != unbound
-    entry(story, text="A boarding bridge with a spike.\n")
+    entry(story, text="A boarding bridge with a spike.\n\n@image corvus-model\n")
     assert Entries(story).fingerprint() != bound
+
+
+def test_an_entry_has_one_image_and_one_only(story):
+    write(story, TERM)
+    bind(story)
+    entry(story, text="A boarding bridge.\n")
+    assert Entries(story).lacks() == ["the term `corvus`: one image in its text, a line `@image <name>`, not 0"]
+    entry(story, text="A boarding bridge.\n\n@image corvus-model\n\n@image corvus-cast\n")
+    assert Entries(story).lacks() == ["the term `corvus`: one image in its text, a line `@image <name>`, not 2"]
+    entry(story)
+    assert Entries(story).lacks() == []
 
 
 def test_the_books_check_is_run_from_the_books_folder_with_the_storys_id(story, tmp_path):

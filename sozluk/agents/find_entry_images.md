@@ -19,8 +19,12 @@ which licences it takes and how it adds one. Where it differs from this file, it
 4. **Write the list**, an entry for each placeholder. With no placeholder it is an empty list, `[]`.
    ```yaml
    - placeholder: corvus-model          # the name the entry's text holds
-     image: corvus-reconstruction       # the image folder's id, or none where no image serves
+     image: corvus-reconstruction       # the image folder's id
    ```
+   Every entry has an image. Where the thing itself has no free image, take the nearest that serves: a later
+   reconstruction, a drawing or a diagram, a document or a map, a portrait of the person the idea is tied to.
+   `none` is the last resort, for a placeholder you searched for in at least three ways and found nothing a book
+   may publish: it leaves the entry without its image, so say in your report what you searched for.
 5. **Check** the task. It says under `lacks` each placeholder with no entry and each image folder that misses its
    caption, credit or file.
 

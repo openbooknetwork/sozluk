@@ -1,6 +1,6 @@
 [project]
 name = "sozluk"
-version = "0.1.0"
+version = "0.1.1"
 description = "The glossary of a story of an Open Book Network book, as Winslow tasks a book's workflow takes up."
 requires-python = ">=3.12"
 dependencies = [

@@ -23,7 +23,7 @@ are the finished story's.
 ## What a reader gets
 
 A word of a text that is bound to an entry is underlined. A click opens the entry beside the text: a title, a few
-paragraphs, an image where there is one, and its sources. The story's last item in the contents is its glossary,
+paragraphs, an image, and its sources. The story's last item in the contents is its glossary,
 with every entry the story's texts bind.
 
 ## Which words get an entry
@@ -79,8 +79,10 @@ sources:
 - **It links nothing.** An entry binds no word and holds no other link of a page's text: the build fails on both.
 - **Its facts are sourced** as the book asks of a page: each date, figure and name of the text stands in a source
   the entry lists.
-- **An image** stands in the text as a line `@image <name>`, with a name of your own such as `corvus-model`. It is
-  a placeholder until the glossary's image finder gives it an image. An entry has one image at most.
+- **It has one image**, and one only. It stands in the text as a line of its own, `@image <name>`, after the first
+  paragraph, with a name of your own that says what the image has to show, such as `corvus-model`. The name is a
+  placeholder until the glossary's image finder gives it an image. An idea that nothing pictures takes the image
+  that stands for it best: a portrait of the person who framed it, a document, a diagram, a map.
 
 ## Binding a word
 

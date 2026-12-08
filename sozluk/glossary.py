@@ -11,8 +11,8 @@
         word: corvus
         entry: new            # new, or existing for an entry the book already has
 
-- The writer's work: an entry folder of the book for each term, `content/shared/glossary/<id>/`, and the word
-  bound in the page's text, `[corvus](#corvus)`.
+- The writer's work: an entry folder of the book for each term, `content/shared/glossary/<id>/`, with one image
+  named in its text, and the word bound in the page's text, `[corvus](#corvus)`.
 - The image finder's list, `.plan/glossary/images.yaml`, and the book's names of entry images,
   `content/shared/glossary/images.yaml`, which Winslow writes from it.
 
@@ -187,6 +187,10 @@ class Entries:
                           if not meta.get(part)]
             if not written(text_of(folder)):
                 lacks.append(f"the term `{id}`: its text, text/{LANGUAGE}.md")
+            else:
+                images = len(IMAGE.findall(text_of(folder).read_text()))
+                if images != 1:
+                    lacks.append(f"the term `{id}`: one image in its text, a line `@image <name>`, not {images}")
             wanted.setdefault(page, []).append([word, id])
             if [word, id] not in bound.get(page, []):
                 lacks.append(f"the term `{id}`: the word `{word}` bound in the text of `{page}`, [{word}](#{id})")

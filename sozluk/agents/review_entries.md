@@ -18,11 +18,13 @@ Read these in full first:
   no entry for is a failure of the writer's file, with the term's `id`.
 - **Facts.** Each date, figure and name of an entry stands in a source the entry lists.
 - **Fit.** The entry tells the sense the page's sentence uses. It tells nothing a reader needs this story for.
-- **Length and form.** Two to four short paragraphs, the first sentence saying what the thing is, at most one
-  image, no link.
+- **Length and form.** Two to four short paragraphs, the first sentence saying what the thing is, one image and
+  one only, no link.
 - **Binding.** The bound word is the first use on its page and the fewest words that name the thing. Run
   `git diff -- <pages>`: every changed line of a text differs from its old line by the link alone.
-- **Images.** Each image shows the thing its entry tells of, and its caption says no more than its source page.
+- **Images.** Every entry has its image. Each shows the thing its entry tells of, and its caption says no more
+  than its source page. An entry the finder left with `none` is a failure of the finder's file, unless its report
+  shows the searches that found nothing.
 
 ## The review
 
