@@ -17,13 +17,17 @@ Read these in full first:
 - **Earned.** Each term is one that "Which words get an entry" of the rules covers. A term a general reader needs
   no entry for is a failure of the writer's file, with the term's `id`.
 - **Facts.** Each date, figure and name of an entry stands in a source the entry lists.
-- **Fit.** The entry tells the sense the page's sentence uses. It tells nothing a reader needs this story for.
+- **Fit.** The entry tells the sense the page's sentence uses.
+- **No story.** Read every sentence that holds a person, an event, a place, a date or a figure, and put it to the
+  test of "It explains the thing and tells no story" in the rules. One that retells an event, of this story or of
+  another, goes: take it out, and where the entry then no longer explains the thing, write what does from its
+  sources.
 - **Length and form.** Two to four short paragraphs, the first sentence saying what the thing is, one image and
   one only, no link.
 - **Binding.** The bound word is the first use on its page and the fewest words that name the thing. Run
   `git diff -- <pages>`: every changed line of a text differs from its old line by the link alone.
-- **Images.** Every entry has its image. Each shows the thing its entry tells of, and its caption says no more
-  than its source page. An entry the finder left with `none` is a failure of the finder's file, unless its report
+- **Images.** Every entry has its image. Each shows the thing its entry tells of and no event of a story, and its
+  caption says no more than its source page. An entry the finder left with `none` is a failure of the finder's file, unless its report
   shows the searches that found nothing.
 
 ## The review

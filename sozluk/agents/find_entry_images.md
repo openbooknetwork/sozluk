@@ -10,7 +10,8 @@ which licences it takes and how it adds one. Where it differs from this file, it
 ## Steps
 
 1. **What an image has to show** is in the entry: the text of `content/shared/glossary/<id>/text/en.md` around the
-   line `@image <name>`. No plan names these images.
+   line `@image <name>`. No plan names these images. It shows the thing in general, and no event of a story that
+   binds the entry.
 2. **Find** an image that shows that thing and that the book may publish: one in the public domain or under a free
    licence, with a page that names its author and its licence.
 3. **Add it to the book**, not to the story: an entry serves every story, so its image is the book's, a folder

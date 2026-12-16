@@ -14,12 +14,16 @@ Read these in full first:
 
 ## Steps
 
-1. **Sources.** For each new term, find what the story's own sources say of it. A fact you find in no source of
-   the story stays out of the entry.
+1. **Sources.** For each new term, find a source that explains the thing in general, such as an encyclopedia's
+   article on it, and fetch it as the book says. The story's own sources tell what happened, and serve only where
+   they explain the thing too. A fact you read in no source stays out of the entry: you write none from memory. A
+   term you find no general source for gets no entry: take it off the list, and say so in your report.
 2. **Write** `entry.yaml` and `text/en.md` of each new term, as "An entry" of the rules says. Each text holds one
    line `@image <name>`, after its first paragraph: every entry has an image, and one only. Name it for what the
    image has to show, so the image finder knows what to look for. An entry the list
    marks `existing` is not yours to change: where it does not fit this story, say so in your report.
+   Then read each text once more for "It explains the thing and tells no story" of the rules, and take out each
+   sentence that fails its test.
 3. **Bind.** In the text of each term's page, put the term's word in its link: `[word](#id)`. Bind the first use of
    the word on the page. Change nothing else of the text, not a space.
 4. **Check** the task. It says under `lacks` each entry that misses a part or its one image, each term whose word is not bound, each
