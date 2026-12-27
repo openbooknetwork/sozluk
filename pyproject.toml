@@ -1,12 +1,17 @@
 [project]
 name = "sozluk"
-version = "0.1.2"
+version = "0.2.0"
 description = "The glossary of a story of an Open Book Network book, as Winslow tasks a book's workflow takes up."
 requires-python = ">=3.12"
 dependencies = [
-    "winslow>=0.11.0",
+    "winslow>=0.14.0",
+    "lisan",
     "pyyaml>=6",
 ]
+
+[tool.uv.sources]
+# The translation's tasks, which the glossary's translation is built on.
+lisan = { git = "https://github.com/openbooknetwork/lisan", tag = "v0.1.0" }
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]

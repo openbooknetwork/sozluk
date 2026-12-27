@@ -20,7 +20,10 @@
         image: corvus-reconstruction  # an image folder of the book, or none
 
 kitap holds the same limits in its build (src/sozluk.mjs): three bound words on a page at most, an entry bound once
-on a page, and on one page of a story."""
+on a page, and on one page of a story.
+
+A story's texts may bind people too (sozluk.people). A person's binding is the people's work and no term's: the
+terms' checks and fingerprints pass it by, and `theirs` says which binding that is."""
 
 import json
 import re
@@ -74,6 +77,25 @@ def unwritten(story):
 def bindings(text):
     """The words a text binds, in order: (word, entry id)."""
     return [(m.group(1), m.group(2)) for m in BINDING.finditer(text)]
+
+
+def kind_of(folder):
+    """The kind an entry folder says it is, in its entry.yaml: `person`, or `term` for an entry that names no
+    kind, as every entry did before the book had people. Read from the field and never from the id."""
+    meta = load(folder / "entry.yaml")
+    return "person" if isinstance(meta, dict) and meta.get("kind") == "person" else "term"
+
+
+def people_names_file(story):
+    """Where the names of a story's people are settled, each with the id of its entry (sozluk.people)."""
+    return story / ".plan" / "glossary" / "people-names.yaml"
+
+
+def people_ids(story):
+    """The entry id of each person of the story, as the names file gives it. Nothing where the story has none."""
+    data = load(people_names_file(story))
+    found = [str(p["id"]) for p in data if isinstance(p, dict) and p.get("id")] if isinstance(data, list) else []
+    return list(dict.fromkeys(found))
 
 
 def image_folders(story):
@@ -166,15 +188,32 @@ class Entries:
                 found[id] = [list(pair) for pair in here]
         return found
 
+    def theirs(self):
+        """The ids whose bindings are the people's work and none of this list's: each person of the story's names,
+        and each id bound in the story whose entry folder says `kind: person`. A term of this list is never
+        among them, whatever its folder says."""
+        mine, held = set(self.terms.ids()), entries_dir(self.story)
+        bound = {id for here in self.bound().values() for _, id in here}
+        return ({*people_ids(self.story)} | {id for id in bound if kind_of(held / id) == "person"}) - mine
+
+    def own_bound(self):
+        """`bound` without the bindings of people: what the terms' writer answers for. A page that binds people
+        alone is left out, so a story with terms alone reads here exactly as `bound` reads."""
+        theirs = self.theirs()
+        found = {page: [pair for pair in here if pair[1] not in theirs] for page, here in self.bound().items()}
+        return {page: here for page, here in found.items() if here}
+
     def fingerprint(self):
-        """The fingerprint of the writer's work: the words the story's texts bind, and the entry.yaml and the text
-        of each term's entry. An entry's images are the image finder's, and its translations the translator's."""
+        """The fingerprint of the writer's work: the words the story's texts bind to its terms, and the entry.yaml
+        and the text of each term's entry. An entry's images are the image finder's, and its translations the
+        translator's. A person's binding is no part of it: binding one must not open the terms' review again."""
         paths = [path for folder in self.folders().values() for path in (folder / "entry.yaml", text_of(folder))]
-        return self.digest({"bound": self.bound()}, paths)
+        return self.digest({"bound": self.own_bound()}, paths)
 
     def lacks(self):
         """What the entries and the bindings lack, a line each."""
-        lacks, bound, held = [], self.bound(), entries_dir(self.story)
+        # a person's binding is the people's writer's to answer for (sozluk.people.PersonEntries)
+        lacks, bound, held = [], self.own_bound(), entries_dir(self.story)
         wanted = {}
         for term in self.terms.read():
             id, page, word = (str(term.get(key) or "") for key in ("id", "page", "word"))
@@ -213,10 +252,15 @@ class EntryImages:
 
     entries_kind = Entries
     digest = staticmethod(digest)
+    # the list's file, in the story's `.plan/glossary/`
+    list_name = "images.yaml"
+    # The kinds of search a `none` names under `tried`, at least. None for a term's image. A person's finder
+    # names three: its reviewer reads the list and never the finder's report, which goes to a log.
+    tried = 0
 
     def __init__(self, story):
         self.story, self.entries = story, self.entries_kind(story)
-        self.file = story / ".plan" / "glossary" / "images.yaml"
+        self.file = story / ".plan" / "glossary" / self.list_name
 
     @property
     def name(self):
@@ -240,11 +284,20 @@ class EntryImages:
         named = names(self.story)
         return [name for name in self.placeholders() if name not in named]
 
+    def asked(self):
+        """The placeholders this story's finder is asked for: those the book's names give no image and no `none`
+        yet. A name the book holds was found and reviewed, in this story or in the one that made the entry, so
+        no second search is paid for it and no second story's list can take its place."""
+        return self.standing()
+
+    def rows(self):
+        """The entries of the list as they are written, each a mapping with its placeholder."""
+        data = load(self.file) if self.file.is_file() else None
+        return [e for e in data or [] if isinstance(e, dict) and e.get("placeholder")]
+
     def listed(self):
         """The image of each placeholder the list gives one, or `none`, by the placeholder's name."""
-        data = load(self.file)
-        return {str(e["placeholder"]): str(e.get("image") or "none") for e in data or []
-                if isinstance(e, dict) and e.get("placeholder")}
+        return {str(e["placeholder"]): str(e.get("image") or "none") for e in self.rows()}
 
     def fingerprint(self):
         """The fingerprint of the finder's work: the list and each image folder it names."""
@@ -256,18 +309,37 @@ class EntryImages:
         """What the list of images lacks, a line each: nothing where every placeholder has its image or `none`,
         and each image folder its caption, credit and file."""
         if not self.file.is_file():
-            return [f"{self.name} is not written"]
+            # Nothing is asked for: the story has no entry, or each of its entries was made by another story and
+            # has its images. No finder is started for a file of nothing.
+            return [f"{self.name} is not written"] if self.asked() else []
         data, problem = read_yaml(self.file)
         if problem or not isinstance(data, list):
             return [f"{self.name} as a list{f', not: {problem}' if problem else ''}"]
-        listed, held = self.listed(), image_folders(self.story)
-        lacks = [f"an entry for the placeholder `{name}`" for name in self.placeholders() if name not in listed]
+        listed, held, shared = self.listed(), image_folders(self.story), self.story.parent / "shared" / "images"
+        lacks = [f"an entry for the placeholder `{name}`" for name in self.asked() if name not in listed]
+        for row in self.rows():
+            name, moved = str(row["placeholder"]), row.get("moved")
+            searches = row.get("tried") if isinstance(row.get("tried"), list) else []
+            searches = [line for line in searches if isinstance(line, str) and line.strip()]
+            if listed[name] == "none" and len(searches) < self.tried:
+                lacks.append(f"the placeholder `{name}`: `none` takes what was tried, under `tried`: at least "
+                             f"{self.tried} kinds of search, each a line, not {len(searches)}")
+            if moved is not None and moved is not True:
+                lacks.append(f"the placeholder `{name}`: `moved: true` for a picture the story held already, or "
+                             "no such line")
         for name, image in listed.items():
             if image == "none":
                 continue
             folder = held.get(image)
             if folder is None:
                 lacks.append(f"the placeholder `{name}`: an image folder of its id, or `none`, not `{image}`")
+                continue
+            if not folder.is_relative_to(shared):
+                # kitap shows an entry with the book's images alone: a story's own folder is unknown to it
+                lacks.append(f"the placeholder `{name}`: the image `{image}` is a folder of the story, and an entry "
+                             "shows the book's images alone: add the picture with the book's image command, "
+                             "with the same source and no story, which moves that folder to "
+                             "content/shared/images/ as it is")
                 continue
             meta = load(folder / "image.yaml")
             meta = meta if isinstance(meta, dict) else {}
@@ -283,10 +355,13 @@ def names(story):
     return {str(name): str(image) for name, image in data.items()} if isinstance(data, dict) else {}
 
 
-def names_text(story, listed):
+def names_text(story, listed, reopened=()):
     """The book's names of entry images with a story's list put in, as the file is written: a name of another
-    story's entries stays."""
-    merged = {**names(story), **listed}
+    story's entries stays. A name the file holds keeps its image, whatever the list says: that image passed a
+    review, and a second story that shares the entry must not write over it. A placed image is changed by hand,
+    by taking its line out of the file. `reopened` are names whose line of the file gives way to the list: a
+    `none` that no finder answered (PlacePersonImagesTask)."""
+    merged = {**listed, **{name: image for name, image in names(story).items() if name not in reopened}}
     head = ("# The image of each name an entry's text holds. Written by the task place-entry-images from a story's\n"
             "# .plan/glossary/images.yaml; change it there.\n")
     return head + "".join(f"{json.dumps(name)}: {json.dumps(image)}\n" for name, image in sorted(merged.items()))

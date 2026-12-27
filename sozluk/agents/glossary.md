@@ -37,7 +37,8 @@ A word gets an entry when a general reader would picture the wrong thing or noth
 A word gets no entry when:
 
 - the page's text already says what it is, in as many words as an entry would open with;
-- it is a proper name the story itself tells of, such as a person or a place;
+- it is a proper name the story itself tells of, such as a person or a place. A person the story rests on gets an entry of
+  another kind, by the rules of `people.md` beside this file, in a chain of tasks of its own;
 - a dictionary of the reader's own language gives the sense the text uses.
 
 A story of a hundred pages has perhaps ten to twenty entries. Most pages bind no word.

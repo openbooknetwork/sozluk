@@ -3,6 +3,7 @@
 from winslow import Constraint
 
 from .glossary import Terms, unwritten
+from .people import People, PeopleNames
 
 
 class StoryFinished(Constraint):
@@ -21,4 +22,24 @@ class TermsPicked(Constraint):
     def apply(self, task):
         lacks = Terms(task.story).lacks()
         self.reject_if(lacks, f"the list of terms lacks {len(lacks)} things")
+        return True
+
+
+class PeoplePicked(Constraint):
+    """The picker's list of people is whole, so the tasks that work from it read every person. A task gives the
+    class of its list where a book has its own (`people_kind`)."""
+
+    def apply(self, task):
+        lacks = getattr(task, "people_kind", People)(task.story).lacks()
+        self.reject_if(lacks, f"the list of people lacks {len(lacks)} things")
+        return True
+
+
+class PeopleNamed(Constraint):
+    """The names of the picked people are settled, so the tasks that work from them know each person's id and
+    title."""
+
+    def apply(self, task):
+        lacks = getattr(task, "names_kind", PeopleNames)(task.story).lacks()
+        self.reject_if(lacks, f"the names of the people lack {len(lacks)} things")
         return True
